@@ -1,7 +1,19 @@
-# Input data
+# Inputs and units
 
-- `recovered_demand.csv`: historical observed sales and recovered demand through June 25, 2024.
-- `point_forecast_609.csv`: seven-day store-product demand forecasts.
-- `scenarios_1827.csv`: three joint demand scenarios and their probabilities.
+Training: March 28-June 25, 2024 (7,830 store-product-days). Planning/holdout: June 26-July 2 (609 store-product-days). Stores 18,145,235; 29 common products.
 
-Quantities retain the dataset-normalized scale. Input hashes are recorded in `results/base_case/input_audit.csv`.
+- recovered_demand.csv: observed sales and recovered historical demand; planning reference.
+- point_forecast_609.csv: supplied pre-cutoff forecasts, field fc.
+- scenarios_1827.csv: original planning demand and probabilities 0.3/0.4/0.3.
+- eval_recovered_demand_609.csv: holdout sales and recovered demand.
+- eval_recovered_demand_plus25_609.csv: sales + 1.25*(recovered demand-sales).
+- mc_paths.csv: supplied corrected 2,000 paths; exclude 1-10 from scoring.
+- mc_scenarios_1827.csv: supplied recalibrated common multipliers.
+- product_value_weights.csv: explicitly hypothetical product-value cases, not prices. Uniform weights and six rotating-group cases (2:1 and 5:1), each normalized to mean one. Seed 21 assignments do not use evaluation demand.
+
+Dataset card: https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K
+sale_amount is globally normalized sales QUANTITY, not monetary revenue. discount is a rate, not a price. The global normalization coefficient and actual product prices/margins are not provided here.
+
+Matched-total diagnostic demand is generated deterministically from mc_paths.csv and fc; it is a counterfactual evaluation, not additional observed data. No current-day demand is used to construct receiving decisions.
+
+Original forecast and MC-generation source files and all eight cutoff recovery files were not supplied. Reproduction is from these retained input tables; independent generation from raw hourly records is not claimed.
