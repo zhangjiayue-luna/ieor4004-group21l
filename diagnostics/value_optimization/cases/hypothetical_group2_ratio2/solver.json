@@ -1,0 +1,16 @@
+{
+  "status": 9,
+  "objective": 1044.3182609069943,
+  "bound": 1016.1974965378918,
+  "gap": 0.026927389304367357,
+  "runtime": 60.007019996643066,
+  "time_limit": 60.0,
+  "seed": 21,
+  "threads": 4,
+  "requested_gap": 0.001,
+  "objective_reconciliation_error": 5.229594535194337e-12,
+  "max_constraint_violation": 3.608224830031759e-13,
+  "baseline_warm_start": true,
+  "alternative_start": "archived original Gurobi plan",
+  "unit": "relative value-weighted loss points; not currency"
+}
