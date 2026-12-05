@@ -1,0 +1,19 @@
+Report Table: controlled four plans
+A = A_rule_zB: archived recovered baseline.
+B = B_rule_zM: hybrid, archived MILP assortment with the original rule-based order function.
+C = C_opt_zB: new 180-second Gurobi solve, baseline assortment fixed.
+D = E_opt_zM: new 180-second Gurobi solve, archived MILP assortment fixed.
+
+D_archived_MILP is the original HiGHS recovered-input plan (M-rec), retained separately from Table plan D.
+G_archived_Gurobi is the original M4 Gurobi plan.
+F_MILP_equal_volume scales the original HiGHS plan uniformly to match baseline dispatch volume; the scale depends only on precomputed plans.
+
+MC_full = supplied paths 11-2000.
+MC_same_total_common_shape = deterministic counterfactual preserving each MC path's weekly total while imposing the point-forecast shape. This is not new observed data.
+
+Both new fixed-assortment solves are time-limited feasible plans; gaps and bounds are retained in fixed_solves/. No comparison is claimed to prove global optimal assortment effects.
+
+Planning fill_rate = expected sales / expected demand.
+MC fill_rate = mean of path-level fill rates; mean_path_fill_rate is also retained for clarity.
+
+Loss and rejection penalties are relative points, not currency.

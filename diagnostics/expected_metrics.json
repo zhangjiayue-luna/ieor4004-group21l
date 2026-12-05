@@ -1,0 +1,632 @@
+[
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "A_rule_zB",
+    "loss": 1320.4844198447915,
+    "fill_rate": 0.7838412651969614,
+    "expired": 5.589543331089181,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "A_rule_zB",
+    "loss": 1459.9021166318564,
+    "fill_rate": 0.7558154342335841,
+    "expired": 2.8124226717586187,
+    "rejected": 49.51327818852665
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "D_archived_MILP",
+    "loss": 1331.8487026551113,
+    "fill_rate": 0.7835830648392175,
+    "expired": 12.458638422858597,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "D_archived_MILP",
+    "loss": 1494.359308782655,
+    "fill_rate": 0.7511079344116939,
+    "expired": 8.5856350210658,
+    "rejected": 60.275729136194485
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "G_archived_Gurobi",
+    "loss": 1330.8758174410182,
+    "fill_rate": 0.7842693703599114,
+    "expired": 14.980062922602444,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "G_archived_Gurobi",
+    "loss": 1494.8112789551258,
+    "fill_rate": 0.7514746879179474,
+    "expired": 10.745230269304525,
+    "rejected": 60.89859650586039
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "B_rule_zM",
+    "loss": 1307.2717227858736,
+    "fill_rate": 0.7862478557540414,
+    "expired": 6.008721354009965,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "B_rule_zM",
+    "loss": 1455.4368245031874,
+    "fill_rate": 0.7566347982470811,
+    "expired": 3.0771415558726836,
+    "rejected": 51.60815328880538
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1365.8716738495762,
+    "fill_rate": 0.7769715435127372,
+    "expired": 11.445084779987576,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1502.95365159051,
+    "fill_rate": 0.749565324911243,
+    "expired": 8.386582052804181,
+    "rejected": 50.523429058626355
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "C_opt_zB",
+    "loss": 1343.125795117966,
+    "fill_rate": 0.7821680317769407,
+    "expired": 14.598916779446188,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "C_opt_zB",
+    "loss": 1504.5754332019658,
+    "fill_rate": 0.7497855366313193,
+    "expired": 10.18038927823164,
+    "rejected": 60.50454671264899
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "overflow_permitted",
+    "policy": "E_opt_zM",
+    "loss": 1335.6079973262415,
+    "fill_rate": 0.7833998452284041,
+    "expired": 14.474373519370976,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_full",
+    "regime": "reject_new_arrivals",
+    "policy": "E_opt_zM",
+    "loss": 1500.767585482866,
+    "fill_rate": 0.7504342056924416,
+    "expired": 10.35793209857435,
+    "rejected": 60.83227019112463
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "A_rule_zB",
+    "loss": 1113.3322122565442,
+    "fill_rate": 0.8126319212402237,
+    "expired": 0.0264890453639451,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "A_rule_zB",
+    "loss": 1112.7449471539348,
+    "fill_rate": 0.8121540279802231,
+    "expired": 0.0,
+    "rejected": 3.3029790207014003
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "D_archived_MILP",
+    "loss": 1084.5432316581723,
+    "fill_rate": 0.8185292459033485,
+    "expired": 2.5161091780258684,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "D_archived_MILP",
+    "loss": 1082.772528596644,
+    "fill_rate": 0.8182642071682831,
+    "expired": 2.380279067387004,
+    "rejected": 3.60058601938285
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "G_archived_Gurobi",
+    "loss": 1082.1453191306734,
+    "fill_rate": 0.8194672494011846,
+    "expired": 4.610971990707243,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "G_archived_Gurobi",
+    "loss": 1080.156421333174,
+    "fill_rate": 0.8192241198709531,
+    "expired": 4.4127007092795605,
+    "rejected": 3.6329599987892593
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "B_rule_zM",
+    "loss": 1096.2756603316975,
+    "fill_rate": 0.8155669136611636,
+    "expired": 0.0257375320549483,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "B_rule_zM",
+    "loss": 1095.9215442635646,
+    "fill_rate": 0.8150491139830092,
+    "expired": 0.0,
+    "rejected": 3.3012992980013407
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1130.6265992406054,
+    "fill_rate": 0.8103110508374666,
+    "expired": 2.034963285668419,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1129.4632688148786,
+    "fill_rate": 0.8101487937344131,
+    "expired": 1.960515533934606,
+    "rejected": 2.3463063906995405
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "C_opt_zB",
+    "loss": 1096.274880121312,
+    "fill_rate": 0.817081653609727,
+    "expired": 4.597145426822783,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "C_opt_zB",
+    "loss": 1094.1935664051075,
+    "fill_rate": 0.816870161722485,
+    "expired": 4.383759844429778,
+    "rejected": 3.528102863102276
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "overflow_permitted",
+    "policy": "E_opt_zM",
+    "loss": 1081.063670255655,
+    "fill_rate": 0.8194573216655311,
+    "expired": 3.67146759847761,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "MC_same_total_common_shape",
+    "regime": "reject_new_arrivals",
+    "policy": "E_opt_zM",
+    "loss": 1079.5192393978507,
+    "fill_rate": 0.8191477713139803,
+    "expired": 3.4824421836763126,
+    "rejected": 3.581340087331112
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "A_rule_zB",
+    "loss": 1297.205804432951,
+    "fill_rate": 0.7816777914296563,
+    "expired": 19.832114912464085,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "A_rule_zB",
+    "loss": 1486.6914793450644,
+    "fill_rate": 0.7410969850491663,
+    "expired": 11.55956359249916,
+    "rejected": 82.03957379096435
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "D_archived_MILP",
+    "loss": 1288.3906690761046,
+    "fill_rate": 0.7842356346941017,
+    "expired": 25.19542558047692,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "D_archived_MILP",
+    "loss": 1488.3298866904936,
+    "fill_rate": 0.7416481582685768,
+    "expired": 17.674083295305447,
+    "rejected": 86.88069645432982
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "G_archived_Gurobi",
+    "loss": 1289.1033696439335,
+    "fill_rate": 0.7846875321744204,
+    "expired": 26.404016785316266,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "G_archived_Gurobi",
+    "loss": 1494.1471920464496,
+    "fill_rate": 0.7407462148370616,
+    "expired": 17.09326028969881,
+    "rejected": 90.68101029303276
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "B_rule_zM",
+    "loss": 1283.7943049476655,
+    "fill_rate": 0.7841774915048232,
+    "expired": 20.53578612600904,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "B_rule_zM",
+    "loss": 1474.134116836104,
+    "fill_rate": 0.7432668732073353,
+    "expired": 11.696943782588376,
+    "rejected": 83.20864440051847
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1312.9683366356076,
+    "fill_rate": 0.7786675591206405,
+    "expired": 23.84653393117996,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1492.677724197228,
+    "fill_rate": 0.7407031632992365,
+    "expired": 17.495039857831983,
+    "rejected": 76.42997769447425
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "C_opt_zB",
+    "loss": 1280.8438757643196,
+    "fill_rate": 0.7858301330518849,
+    "expired": 25.734312476587057,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "C_opt_zB",
+    "loss": 1487.5531964402935,
+    "fill_rate": 0.7420692347125188,
+    "expired": 18.22631203076937,
+    "rejected": 86.920247796658
+  },
+  {
+    "dataset": "holdout",
+    "regime": "overflow_permitted",
+    "policy": "E_opt_zM",
+    "loss": 1303.3447323278729,
+    "fill_rate": 0.782478944889432,
+    "expired": 30.154620076817977,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout",
+    "regime": "reject_new_arrivals",
+    "policy": "E_opt_zM",
+    "loss": 1509.9768100139886,
+    "fill_rate": 0.7384656448846592,
+    "expired": 20.73057867547769,
+    "rejected": 89.95404174778014
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "A_rule_zB",
+    "loss": 1452.4513697693246,
+    "fill_rate": 0.7615715692069857,
+    "expired": 17.72014356711098,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "A_rule_zB",
+    "loss": 1632.3330490983026,
+    "fill_rate": 0.7256911452929456,
+    "expired": 11.318081183692229,
+    "rejected": 70.35259612039837
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "D_archived_MILP",
+    "loss": 1452.008093289721,
+    "fill_rate": 0.7628966384887701,
+    "expired": 23.504723484304755,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "D_archived_MILP",
+    "loss": 1646.015575722488,
+    "fill_rate": 0.7242012533446349,
+    "expired": 16.88733555009144,
+    "rejected": 76.71570811716961
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "G_archived_Gurobi",
+    "loss": 1457.5286668688848,
+    "fill_rate": 0.7624573918162778,
+    "expired": 24.25721110454955,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "G_archived_Gurobi",
+    "loss": 1650.9287215383622,
+    "fill_rate": 0.7235968203776293,
+    "expired": 17.070397618997,
+    "rejected": 79.41099902947602
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "B_rule_zM",
+    "loss": 1439.7312322818857,
+    "fill_rate": 0.7638324232744048,
+    "expired": 18.348554280921743,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "B_rule_zM",
+    "loss": 1620.6755123660894,
+    "fill_rate": 0.7276243503839659,
+    "expired": 11.453259706559273,
+    "rejected": 71.52036009326314
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1480.6335700333696,
+    "fill_rate": 0.7569904369732591,
+    "expired": 22.193692783197427,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1651.77280108198,
+    "fill_rate": 0.7230722485358188,
+    "expired": 16.70364953690573,
+    "rejected": 66.45463689418756
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "C_opt_zB",
+    "loss": 1438.3993461221364,
+    "fill_rate": 0.7652156977476964,
+    "expired": 23.229325071642613,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "C_opt_zB",
+    "loss": 1635.9837875404494,
+    "fill_rate": 0.7261320636743692,
+    "expired": 17.49472049584017,
+    "rejected": 75.58165720569349
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "overflow_permitted",
+    "policy": "E_opt_zM",
+    "loss": 1455.303401680042,
+    "fill_rate": 0.7629219904479856,
+    "expired": 27.509315852871076,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "holdout_plus25",
+    "regime": "reject_new_arrivals",
+    "policy": "E_opt_zM",
+    "loss": 1665.252399277738,
+    "fill_rate": 0.7215346978389143,
+    "expired": 20.08414308653887,
+    "rejected": 80.1741200139592
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "A_rule_zB",
+    "loss": 1276.4488425329648,
+    "fill_rate": 0.7871170707252763,
+    "expired": 0.0,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "A_rule_zB",
+    "loss": 1276.4488425329648,
+    "fill_rate": 0.7871170707252763,
+    "expired": 0.0,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "D_archived_MILP",
+    "loss": 1233.941055846574,
+    "fill_rate": 0.794964887623572,
+    "expired": 1.8424430230563211,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "D_archived_MILP",
+    "loss": 1233.9410558465745,
+    "fill_rate": 0.794964887623572,
+    "expired": 1.8424430230563205,
+    "rejected": 3.9290792841484294e-14
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "G_archived_Gurobi",
+    "loss": 1229.3057782475564,
+    "fill_rate": 0.7962416607479179,
+    "expired": 3.5015915258695163,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "G_archived_Gurobi",
+    "loss": 1229.3057782475582,
+    "fill_rate": 0.7962416607479176,
+    "expired": 3.501591525869488,
+    "rejected": 8.349904101478957e-13
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "B_rule_zM",
+    "loss": 1259.6792190151084,
+    "fill_rate": 0.7898905249998828,
+    "expired": 0.0,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "B_rule_zM",
+    "loss": 1259.6792190151084,
+    "fill_rate": 0.7898905249998828,
+    "expired": 0.0,
+    "rejected": 4.39648317751562e-15
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1289.3608639431886,
+    "fill_rate": 0.7855893621513323,
+    "expired": 1.5981108249600822,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "F_MILP_equal_volume",
+    "loss": 1289.3608639431886,
+    "fill_rate": 0.7855893621513323,
+    "expired": 1.5981108249600822,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "C_opt_zB",
+    "loss": 1243.698017687305,
+    "fill_rate": 0.7939307175493746,
+    "expired": 3.5105912242774244,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "C_opt_zB",
+    "loss": 1243.6980176873055,
+    "fill_rate": 0.7939307175493744,
+    "expired": 3.510591224277414,
+    "rejected": 2.1673773886732306e-13
+  },
+  {
+    "dataset": "planning",
+    "regime": "overflow_permitted",
+    "policy": "E_opt_zM",
+    "loss": 1229.5893290483452,
+    "fill_rate": 0.7960165408015332,
+    "expired": 2.7262474836281623,
+    "rejected": 0.0
+  },
+  {
+    "dataset": "planning",
+    "regime": "reject_new_arrivals",
+    "policy": "E_opt_zM",
+    "loss": 1229.5893290483457,
+    "fill_rate": 0.7960165408015331,
+    "expired": 2.7262474836281596,
+    "rejected": 5.895284260759581e-14
+  }
+]
