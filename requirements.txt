@@ -1,7 +1,7 @@
-gurobipy>=11
+gurobipy==13.0.3
 highspy>=1.16
 numpy>=1.24
-pandas>=2
+pandas>=2.2
 matplotlib>=3.7
 jupyterlab>=4
 scipy>=1.10

@@ -1,0 +1,195 @@
+GROUP 21L — FINAL REPORT REPRODUCIBILITY GUIDE
+
+Scope and provenance
+--------------------
+The package reproduces report results from retained demand forecasts, planning
+scenarios, corrected Monte Carlo paths and saved feasible plans. It does not
+claim independent regeneration of upstream demand recovery/forecast calibration
+or MC paths from raw hourly data. The generation script and all eight cutoff
+recovery files were not supplied by the demand team. They should be added if
+available; supplied input snapshots remain sufficient for the recorded-plan
+analyses documented here.
+
+All sales, deliveries, demand and inventory quantities use the dataset's global
+normalized quantity scale. sale_amount is NOT revenue. Penalties are relative
+points, not currency. Product value weights are hypothetical, not observed prices.
+
+1. Obtain and open the files
+---------------------------
+Extract the code/data ZIP to a working folder and open a terminal in that folder
+(the folder containing reproduce_m6.py, data/, diagnostics/ and report/).
+Do not run from inside data/ or report/. Jupyter should start from this root.
+There are no hard-coded user-specific paths in the submission code.
+
+2. Environment
+--------------
+Use Python 3.10 or newer. The verification run used Python 3.12.2, numpy 1.26.4,
+pandas 2.2.2, SciPy 1.13.1 and Gurobi 13.0.3; exact installed versions are recorded
+in tested_environment.json. Install:
+
+    python -m pip install -r requirements.txt
+
+A personal Gurobi license is needed for new Gurobi solves, not for replaying saved
+plans. No license files or credentials are included. Optional baseline HiGHS
+re-solves require highspy and SciPy, both declared in requirements.txt. Gurobi is
+pinned to 13.0.3 to match recorded solves and avoid requiring a newer license.
+Pandas must be at least 2.2 because optional evaluation scripts use include_groups.
+A clean-environment replay audit is documented in audit/reproduction_audit.json.
+
+3. Verify the retained inputs
+----------------------------
+    python verify_submission.py
+
+This checks SHA-256 hashes in input_manifest.csv; validates the original model
+input layouts and forecast rule; checks the 609-row holdout and +25% identity;
+checks the 2,000 complete MC paths; tests the receiving rule on an independent
+mass-balance example; and verifies the two new fixed-assortment plans against
+planning constraints and their recorded Gurobi objectives.
+
+input_manifest.csv covers immutable data and archived plan/solver inputs.
+file_manifest.csv records the distribution snapshot; regenerated plot PDFs may
+have different creation metadata even when their plotted values are identical.
+
+4. Reproduce decision scores and figures from retained inputs
+-------------------------------------------------------------
+    python reproduce_m6.py
+
+Steps run automatically:
+(a) optimization_analysis.py: audit original M4 losses/balances and rebuild five
+    original optimization/sensitivity figures and summary tables.
+(b) reproduce_m5.py: score all archived policies on paths 11-2000, reproduce the
+    archived v3 MC results to 1e-7 and compute sample standard deviations.
+(c) diagnostics/diagnostic_audit.py --repo .: evaluate the crossed decisions,
+    matched-total counterfactuals, proportional arrival rejection, equal-volume
+    control and hypothetical value weights, using archived fixed-assortment solves.
+(d) diagnostics/make_diagnostic_figures.py: create four explanatory plots.
+(e) value_optimization.py: replay six saved value-aware MILP plans and matched value-aware ranking baselines; regenerate planning/holdout/MC and receiving-rule scores.
+(f) compare generated diagnostics and value-aware metrics to their expected_metrics.json snapshots.
+
+A successful run writes m6_verification.json with status PASS. It should require
+minutes rather than a solver run. MC comparison CIs are paired normal-approximation
+intervals conditional on the supplied demand simulator, not empirical real-world CIs.
+
+5. Map report results to files
+-----------------------------
+- Report Table 1: data/recovered_demand.csv and point_forecast_609.csv.
+- Model parameters: gurobi_model.py and sensitivity_analysis.py settings.
+- Original Gurobi outcome/Table 3: results/base_case/.
+- Sensitivity/Table 4 and conditional LP duals: results/sensitivity/; report's
+  store-day capacity relief is negative sum of scenario capacity-row duals.
+- Holdout/Table 5: evaluation/results/evaluation_all.csv and data/eval_*.csv.
+- Original MC/Table 6: evaluation/results_mc/mc_summary.csv and loss_mean_sd.csv.
+- Cost waterfall (MC diagnostic figure): diagnostics/tables/loss_decomposition.csv.
+- Matched-total diagnostic: performance_summary.csv and paired_differences.csv,
+  dataset MC_same_total_common_shape. No plans are fitted to the transformed paths.
+- Crossed plans/Table 7: performance_summary.csv and fixed_solves/*.json/*.npz.
+- Receiving/Table 8: performance_summary.csv, regime reject_new_arrivals.
+- Value sensitivity: value_summary.csv, value_paired_differences.csv and
+  data/product_value_weights.csv.
+- Detailed policy identifiers: diagnostics/POLICY_MAPPING.txt.
+- Value-aware optimization/Table 9: diagnostics/value_optimization/tables/performance_summary.csv, paired_differences.csv, solver_summary.csv and product_decisions.csv. All six case folders contain plans.npz, solver.json and gurobi.log.
+- The value-aware objective substitutes alpha*eta_p*unmet for alpha*unmet; other penalties and constraints are unchanged. The matched baseline ranks products by eta_p times May29-Jun25 recovered demand and applies the original delivery rule.
+- All six preassigned value profiles are reported; no favorable profile is selected after scoring.
+
+Report Table 7 D is E_opt_zM (new fixed-assortment Gurobi), NOT D_archived_MILP.
+The latter is the original HiGHS recovered-input plan used for original MC comparisons.
+
+6. New experiments, optional
+----------------------------
+    python diagnostics/diagnostic_audit.py --repo . --solve-fixed --time-limit 180
+
+This creates diagnostics/new_fixed_experiment/ and leaves reported plan snapshots
+unchanged. Both runs use the original algebraic MILP, with z fixed at either the
+baseline or original MILP assortment, and a feasible same-assortment MIP start.
+Recorded runs: 180 seconds, Seed=21, Threads=4, requested MIPGap=0.001. Achieved gaps
+are approximately 1.62% and 1.68%. A new machine may obtain different incumbents.
+
+Additional value-aware re-solves (all six profiles, same 60-second per-case budget):
+
+    python value_optimization.py --solve --time-limit 60
+
+These write diagnostics/value_optimization_new/ and do not overwrite reported cases.
+Actual achieved gaps and native-objective reconciliation errors are in solver.json.
+The stored value-aware plans were generated before loading holdout/MC data.
+
+For full original model or sensitivity re-solves, use a separate copy of the package
+because the original M4 scripts write results/base_case and results/sensitivity:
+
+    python optimization_analysis.py --solve-base
+    python optimization_analysis.py --solve-sensitivity --time-limit 60
+
+Do not compare time-limited incumbents as proven global optimal policy effects.
+Evaluate newly constructed plans on the same demand and execution conventions.
+Do not tune policies repeatedly on the scoring paths and claim fresh validation.
+
+7. Receiving policy and valuation definitions
+--------------------------------------------
+For each store and day, accept planned new arrivals proportionally only up to
+physical room after observed old inventory. Today's realized demand is not used
+in this receiving decision. Accepted goods follow FIFO; unsold new stock becomes
+old for one night; unsold old stock expires. Planned dispatch, including rejected
+stock, consumes regional supply. Rejected units are a separate outcome, not silently
+added to expired old stock. Base relative loss is augmented by gamma*rejected,
+with gamma=0,1,2 supplied as explicit hypothetical penalties.
+
+The matched-total counterfactual holds each MC path's seven-day regional total
+fixed and replaces its complete store-product-day shape with the point-forecast
+shape. It diagnoses demand composition/timing, not merely total-level errors.
+
+Value weights rotate three preassigned seed-21 groups through 2:1 and 5:1 roles,
+normalized to mean one. Group assignments do not use evaluation outcomes. The original value-rescoring tables evaluate old plans. The new value_optimization/ experiment actually changes the shortage coefficients and reoptimizes all z and q decisions. Its comparison baseline uses the same weights for ranking and scoring. Neither experiment estimates measured lost sales revenue or profit.
+
+8. Data version and supplementary archive cleanup
+--------------------------------------------------
+Training: 2024-03-28 through 2024-06-25 (90 days, 7,830 records).
+Planning/holdout: 2024-06-26 through 2024-07-02 (609 store-product-days).
+Original planning scenarios: 1,827 rows, probabilities 0.3/0.4/0.3.
+Corrected MC paths: 2,000 x 609, seed 21; scoring paths 11-2000.
+
+Superseded ten-path supplementary records were inconsistent with plans_all.csv.
+They are retained under archive/superseded_ten_path, clearly marked as historical.
+Current extra_plans_holdout.csv is recomputed from saved plans. The separate
+feasible-plan bound gap is distinguished from the earlier solver incumbent log.
+No final-report central conclusion uses the old ten-path comparison.
+
+9. Rebuild report and figures
+----------------------------
+report/main.tex and report/figures/ form a complete local LaTeX project.
+The separately supplied Overleaf ZIP has main.tex at its root. Choose XeLaTeX;
+checked pagination is 12 pages including references, 11pt, single spacing,
+1-inch margins. Report figures are frozen reviewed copies. New exploratory plots
+are generated under diagnostics/figures/; they do not silently replace report figures.
+
+10. Interpretation boundary
+---------------------------
+The hybrid was examined during post-hoc diagnosis on existing evaluation paths.
+Its gains are promising, not independently validated. Receiving costs are assumed.
+Assortment/storage recommendations remain conditional on proxy capacities and
+uniform shelf lives. Actual monetary conclusions require real prices/margins and
+normalization conversion information. Upstream path-generation source remains a
+known provenance gap; this distribution is honest about that scope.
+
+Value-experiment service conventions: planning fill rates are ratios of probability-weighted sales to demand; MC service rates average path-level ratios. Both quantity and value denominators are retained. Percentage improvements compare methods within a profile, not loss levels across different priority profiles.
+
+11. Precise reproduction boundary and rounding
+----------------------------------------------
+The historical recovered-demand tables, holdout recovery, and original MC paths
+are retained inputs. Their raw-hourly recovery and eight-week calibration cannot
+be independently regenerated without the missing upstream scripts/cutoff files.
+Forecast values CAN be reconstructed from recovered_demand.csv using
+evaluation.point_forecast; the loader independently verifies that rule to 1e-9.
+The original planning multipliers are fixed calibration inputs; re-estimating them
+is outside this distribution. MC calibration/leave-one-week-out coverage in the
+report is attributed to the supplied method description, not independently rerun.
+
+Historical Table 1 uses decimal round-half-up at two decimals. Store 235's mean
+is 39.305 normalized units/day and is shown as 39.31; binary floating-point or
+bankers rounding can instead show 39.30. This changes no decisions or experiments.
+
+Optional complete four-way baseline/MILP re-solve, in a disposable copy:
+    python evaluation/code/run_evaluation.py --repo . --eval data --out new_evaluation --time-limit 900
+After the saved-plan replay has created its scoring-path subset, score those plans:
+    python evaluation/code/mc_evaluation.py --plans new_evaluation/plans_long.csv --paths evaluation/reproduced_mc/scoring_paths.csv --out new_evaluation/mc
+Solver incumbents may vary; this is a model/process reproduction, not a promise
+of exactly identical time-limited solutions. The archived-plan replay is the
+route for exact numerical reconstruction of reported scores.

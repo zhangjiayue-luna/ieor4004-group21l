@@ -1,0 +1,18 @@
+{
+  "immutable_files_verified": 51,
+  "forecast_rows": 609,
+  "planning_scenario_rows": 1827,
+  "mc_paths": 2000,
+  "scoring_paths": 1990,
+  "receiving_mass_balance_test": "PASS",
+  "input_schema_checks": "PASS",
+  "fixed_solves_feasibility_and_objective": "PASS",
+  "value_optimization_cases_verified": 6,
+  "archived_mc_reproduced": true,
+  "final_diagnostic_records_verified": 70,
+  "value_optimization_records_verified": 96,
+  "maximum_diagnostic_metric_error": 0.0,
+  "upstream_forecast_and_mc_generation_reproduced": false,
+  "reproduction_scope": "Retained forecasts, scenarios, MC paths and feasible plans to report results",
+  "status": "PASS"
+}
