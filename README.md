@@ -9,8 +9,8 @@ attribution and hypothetical value-weighted service. The updated report also reo
 
 ## Start here
 
-- `report/Group21L_Final_Report.pdf`: reviewed 12-page report.
-- `report/main.tex` and `report/figures/`: editable report project (XeLaTeX).
+This repository contains code, data and computational results. The report PDF is submitted separately through Canvas; report PDFs and LaTeX sources are not included in the current repository tree.
+
 - `Group21L_M6_Results.ipynb`: executed final-results notebook.
 - `REPRODUCIBILITY.txt`: detailed setup, commands, mappings, assumptions and limits.
 - `data/`: retained inputs plus explicitly hypothetical product-value weights.
@@ -20,7 +20,7 @@ attribution and hypothetical value-weighted service. The updated report also reo
   paired comparisons and record-level outputs.
 - `gurobi_model.py`, `sensitivity_analysis.py`, original notebook/results and
   `evaluation/code/`: original model and common evaluation implementations.
-- `archive/`: supplied drafts and superseded supplementary records, not active results.
+- `archive/`: superseded supplementary computational records, not active results.
 
 ## Reproduce recorded results
 

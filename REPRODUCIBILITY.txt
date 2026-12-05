@@ -17,8 +17,8 @@ points, not currency. Product value weights are hypothetical, not observed price
 1. Obtain and open the files
 ---------------------------
 Extract the code/data ZIP to a working folder and open a terminal in that folder
-(the folder containing reproduce_m6.py, data/, diagnostics/ and report/).
-Do not run from inside data/ or report/. Jupyter should start from this root.
+(the folder containing reproduce_m6.py, data/ and diagnostics/).
+Do not run from inside data/ or diagnostics/. Jupyter should start from this root.
 There are no hard-coded user-specific paths in the submission code.
 
 2. Environment
@@ -152,13 +152,14 @@ Current extra_plans_holdout.csv is recomputed from saved plans. The separate
 feasible-plan bound gap is distinguished from the earlier solver incumbent log.
 No final-report central conclusion uses the old ten-path comparison.
 
-9. Rebuild report and figures
-----------------------------
-report/main.tex and report/figures/ form a complete local LaTeX project.
-The separately supplied Overleaf ZIP has main.tex at its root. Choose XeLaTeX;
-checked pagination is 12 pages including references, 11pt, single spacing,
-1-inch margins. Report figures are frozen reviewed copies. New exploratory plots
-are generated under diagnostics/figures/; they do not silently replace report figures.
+9. Figures and separate report submission
+-----------------------------------------
+The report PDF is submitted separately through Canvas. Report PDFs, report LaTeX
+sources, and their duplicate report-only assets are not distributed in this
+code repository. Computational plots remain in figures/, diagnostics/figures/,
+diagnostics/value_optimization/ and evaluation/; the reproduction scripts
+regenerate those plots. Supplied MC methodological notes are retained as plain
+text at evaluation/mc_method.txt. Upstream regeneration limits remain unchanged.
 
 10. Interpretation boundary
 ---------------------------
