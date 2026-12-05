@@ -21,7 +21,7 @@
 \setlist[itemize]{leftmargin=*,nosep}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize IEOR E4004: Optimization Models and Methods}
-\fancyhead[R]{\footnotesize Group 21L | Milestone 5}
+\fancyhead[R]{\footnotesize Group 21L | Final Report}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \graphicspath{{figures/}}
@@ -32,19 +32,19 @@
 \begin{document}
 {\large\bfseries Fresh Product Assortment and Stocking Allocation\\
 Across Three Dingdong Fulfillment Stores\par}
-\textbf{Milestone 5: Results and Sensitivity Analysis}\\
-Group 21L \hfill November 18, 2026\\
+\textbf{Milestone 6: Conclusions and Final Report}\\
+Group 21L \hfill December 2026\\
 Jiayue Zhang, Yue Peng, Andrew Bian, Langzhuo Liu, and Hang Seo Cho
 
 \section{Problem and managerial decision}
-A regional fulfillment planner chooses which of 29 candidate products
-each of three Dingdong stores may carry and how much new stock to
-deliver daily over June 26--July 2, 2024. Decisions use information
+Using a retrospective Dingdong sample, we study which of 29 products
+three fulfillment stores should carry and how much new stock a regional
+planner should deliver daily over June 26--July 2, 2024. Decisions use information
 available through June 25. Limited assortment space, storage, supply,
 and a short assumed shelf life require trade-offs between service and
 inventory exposure. We jointly optimize selection and deliveries,
 then examine resource sensitivity and performance on common evaluation
-demand paths. The results support targeted assortment and storage pilots, while common-path evaluation identifies limits of the fixed-delivery policy.
+demand paths. The final analysis separates assortment from delivery decisions, tests executable receiving rules, and evaluates hypothetical product values. Recommendations distinguish model-based pilots from independently validated operating improvements.
 
 \section{Data and demand construction}\label{sec:data}
 FreshRetailNet-50K provides normalized sales and hourly stockout information
@@ -121,9 +121,8 @@ constraint. Quantities and capacity proxies share the normalized scale.
 
 \subsection{Variables}
 All scenario-indexed stock and sales variables are constrained outcomes
-of the shared selection and delivery decisions. Lower-case report
-symbols follow the TA's consistency feedback. Code correspondence is
-included to preserve traceability.
+of the shared selection and delivery decisions. Report symbols use lower case;
+code names are listed for traceability.
 \begin{table}[H]\centering
 \begin{tabularx}{\linewidth}{llX}\toprule
 Symbol & Code & Meaning and domain\\\midrule
@@ -215,7 +214,7 @@ linearization bounds.
 \section{Optimization decisions and initial results}
 The original M4 plan permits 20 products per store and delivers 958.11 normalized
 units over seven days. Store totals are 343.31, 316.83, and 297.97 for stores 18,
-145, and 235. These are concrete weekly selection and daily delivery decisions.
+145, and 235. Outputs are assortment lists and dated deliveries under the stated assumptions.
 
 \subsection{Solution status and verification}
 Gurobi 13.0.3 solves the 18,966-variable, 26,260-constraint model with a
@@ -267,6 +266,9 @@ Sensitivity service is $F=\mathbb{E}[\mathrm{sales}]/\mathbb{E}[\mathrm{demand}]
 following the code. All cases use the original three planning scenarios.
 Expected quantities use their probabilities. Changed-weight plans are also
 scored using common base weights $(5,1,0.2,0.5)$.
+These are in-sample resource comparisons, not expected realized savings.
+Section~\ref{sec:mcperformance} compares baseline and MILP out of sample;
+resource expansions have not been evaluated there.
 \begin{table}[H]\centering
 \caption{One-parameter resource experiments, with base-weight loss.}
 \begin{tabular}{lrrrr}\toprule
@@ -294,6 +296,9 @@ while total shortages fall from 243.58 to 203.14 and 192.54 units.
 \end{figure}
 
 \clearpage
+\begingroup
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{5pt}
 \subsection{What if storage or supply changes?}
 Storage expansion by 20\% raises service by 2.87 points and lowers loss by 12.4\%.
 Supply then becomes approximately binding on six of seven days. Supply expansion
@@ -315,86 +320,63 @@ since our capacities are historical-sales proxies.
 Across the six non-base weight settings, the assortment is unchanged, service
 moves by less than 0.03 points, and common-weight loss changes by less than 0.1\%.
 For example, $\alpha=2$ and $\alpha=10$ give common-weight losses 1,229.58 and
-1,229.29. Expiration changes from 2.36 to 3.50 units. Resource assumptions deserve
-priority for validation within the tested ranges.
+1,229.29. Expiration changes from 2.36 to 3.50 units. These common-weight changes differ from the product-specific priorities in Section~\ref{sec:valueopt}.
 
 \subsection{Interpretation using optimization bounds and local duals}
-The $K=25$ incumbent loss, 1,019.55, and storage-expansion loss, 1,076.74, are
-both below the base lower bound, 1,202.71. Thus the improved resource settings
-permit better objective values even accounting for incomplete solution of the
-base model. Exact percentage improvements remain incumbent-based.
-Supply-expansion and base bounds overlap, qualifying a claim of zero optimal gain.
+The $K=25$ (1,019.55) and storage-expansion (1,076.74) incumbent losses are below
+the base lower bound (1,202.71), confirming objective improvements despite
+incomplete solves. Percentage gains remain incumbent-based. Base and
+supply-expansion bounds overlap; negligible incumbent change does not establish
+zero optimal gain.
 
-The supplementary LP analysis fixes all binary variables, including minimum-branch
-indicators. Its duals describe local marginal changes within that fixed structure.
-They support investigating store space, but their range of validity excludes
-integer switching. One-parameter experiments establish separate effects.
-Quantifying a joint $K$--storage investment requires a further joint experiment.
-Residual MIP gaps qualify interpretations of small decision differences.
-
-\clearpage
-\section{Demand uncertainty and Monte Carlo simulation}\label{sec:mc}
-\subsection{Cutoff-specific calibration}
-We simulate 2,000 complete seven-day demand paths, each containing 609 values,
-using seed 21. Forecast errors are calibrated from eight weekly origins,
-April 30--June 18. Each forecast uses a recovery file built through its own origin.
-Realized targets use full-period recovered demand, so target estimation remains
-an uncertainty source. This replaces the earlier six-origin look-ahead version.
-
-The realized-to-forecast ratio is decomposed into store-week, store-day, and
-product-day components. Weekly log ratios combine a shared week effect
-($\sigma_f=0.055$), store deviation ($\sigma_e=0.051$), and mean log effect
-$\mu=0.018$, with estimation error 0.022. Daily and product-level ratios are
-resampled within store and store-product pools, rescaled to mean one.
-Product-day draws are conditionally independent given their shared factors.
-
-\begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{figures/mc_figure.jpeg}
-\caption{Corrected simulation distribution and cutoff-based weekly forecast
-errors, supplied by the demand team. The supply line is seven times the daily limit.}
-\label{fig:mc}
-\end{figure}
-
-\subsection{Distribution and validation}
-Regional weekly demand has mean 1,159, median 1,157, and P10--P90 range
-1,058--1,263. The corresponding multiplier quantiles are 0.933, 1.020, and 1.113.
-The original low, typical, and high scenarios fall near simulated percentiles
-13, 64, and 98, respectively. Original high demand is a demanding stress case.
-Product-day demand has a much wider central 90\% ratio range, 0.40--1.74.
-
-Leave-one-week-out refitting covers 7 of 8 regional and 22 of 24 store-week totals
-within central 80\% intervals. The held-out evaluation week totals 1,106.75,
-at approximately the simulation's 27th percentile. Its product-day coverage is
-79.1\% for central 80\% intervals. A Saturday demand miss remains visible.
-These small-sample checks support the simulated range while retaining
-uncertainty about calibration, promotions, and recovery error.
-
-Weekly demand exceeds $7R=1{,}011.01$ on approximately 97\% of paths. With zero
-initial stock, $(D-7R)_+/D$ gives a supply-only lower bound on the unmet share,
-about 13\% on average. Storage, assortment and expiration can raise actual shortages.
-This is an aggregate resource bound, independent of daily carryover timing.
+The supplementary LP fixes all binaries, including minimum branches.
+Let $\lambda^C_{st\omega}$ be the capacity-row dual. Base capacity relief
+$-\sum_\omega\lambda^C_{st\omega}$ is positive on 11 of 21 store-days and totals
+28.88; all seven supply duals are zero. The total estimates local loss reduction
+per normalized unit added to every store-day capacity. At $K=29$, it is 68.59,
+suggesting stronger local storage pressure. These values depend on fixed binaries
+and the LP basis, so they do not prove global assortment--storage complementarity.
+That requires a joint MILP experiment. MIP gaps qualify small decision differences.
+\par\endgroup
 
 \clearpage
-\section{Baseline and holdout evaluation}
-\subsection{Policies and common inventory rules}
-The baseline selects each store's top 20 products by May 29--June 25 input demand
-(ties by product ID) and orders their point forecasts. Orders are proportionally
-scaled to regional limits, then sequentially repaired for store capacity across
-planning scenarios. Baseline and MILP each use raw or recovered inputs, giving
-four combinations with a common forecast rule and base loss weights.
+\begingroup
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{5pt}
+\renewcommand{\arraystretch}{1.0}
+\section{Demand uncertainty and baseline evaluation}\label{sec:mc}
+\subsection{Monte Carlo calibration and validation}
+The demand team supplies 2,000 seed-21 seven-day paths, each with 609 values.
+Forecast errors use eight weekly origins, April 30--June 18, with cutoff-specific
+recovery references. Realized targets use full-period recovered demand and remain
+estimated. Log store-week ratios combine a common week effect ($\sigma_f=0.055$),
+store deviation ($\sigma_e=0.051$), and mean $\mu=0.018$ (estimation error 0.022).
+Store-day and product-day ratios are resampled from residual pools and normalized
+to mean one, with product-day draws conditionally independent given shared factors.
+The detailed supplied method is retained in \texttt{evaluation/mc\_method.tex}.
 
-A common simulator applies zero initial stock, two-day shelf life, FIFO, and lost
-sales, reproducing M4 inventory and loss to numerical precision. It records
-out-of-sample overflow while carrying stock forward. The reported diagnostic
-losses require an explicit overflow action and cost for physical implementation.
+Weekly regional demand has mean 1,159, median 1,157 and P10--P90 range
+1,058--1,263; multiplier quantiles are 0.933, 1.020 and 1.113. Original scenarios
+lie near simulated percentiles 13, 64 and 98. Leave-one-week-out central 80\%
+intervals cover 7/8 regional and 22/24 store-week totals. Holdout demand 1,106.75
+lies near the 27th percentile, with product-day 80\% coverage of 79.1\%.
+Calibration uses only eight weeks; a Saturday miss and recovery uncertainty remain.
+Weekly demand exceeds $7R=1{,}011.01$ on about 97\% of paths, implying a supply-only
+unmet-share lower bound of about 13\% on average. Product-day ratios vary much more
+than weekly totals (central 90\% range 0.40--1.74).
 
-\subsection{One-week holdout and recovery stress test}
-The holdout covers June 26--July 2, with 609 validated records (Section~\ref{sec:data}).
+\subsection{Baseline, common rules, and holdout}
+The original baseline selects top-20 products per store by May 29--June 25 input
+demand, breaking ties by product ID. It orders point forecasts, scales to regional
+supply and repairs store capacity sequentially across planning scenarios.
+Baseline and MILP use raw or recovered inputs, giving four combinations.
+A common FIFO simulator reproduces original model balances and loss; outside
+planning scenarios it records overflow without rejecting stock. Section~\ref{sec:diagnostics}
+adds the same executable receiving rule for all policies.
 
-Observed sales total 913.17 and recovered demand 1,106.75 units. The +25\% test
-holds sales fixed and increases estimated lost demand from 193.58 to 241.98,
-giving total demand 1,155.15:
-$d^+_{spt}=y_{spt}+1.25(\widehat d_{spt}-y_{spt})$.
+Holdout observed sales total 913.17 and recovered demand 1,106.75 units.
+The +25\% test increases only estimated lost demand:
+$d^+_{spt}=y_{spt}+1.25(\widehat d_{spt}-y_{spt})$, giving 1,155.15 units.
 \begin{table}[H]\centering
 \caption{Holdout results. All quantities use the same normalized scale.}
 \begin{tabular}{llrrrr}\toprule
@@ -405,24 +387,17 @@ Recovered & Baseline & 78.2\% & 241.6 & 19.8 & 1,297.2\\
 Recovered & MILP & 78.4\% & 238.8 & 25.2 & 1,288.4\\
 Recovered & M4 Gurobi & 78.5\% & 238.3 & 26.4 & 1,289.1\\\bottomrule
 \end{tabular}\end{table}
-
-Recovery lowers baseline holdout loss by 16.6\% and MILP loss by 15.5\%.
+Recovery lowers baseline and MILP holdout loss by 16.6\% and 15.5\%.
 The recovered-input MILP advantage falls from 3.3\% on planning scenarios to
-0.7\% on the holdout. Under the +25\% recovery test, baseline and MILP losses
-are 1,452.5 and 1,452.0, effectively tied at this precision. Store-level gains vary.
-\begin{figure}[H]\centering
-\includegraphics[width=.69\linewidth]{figures/fig_loss_2x2.pdf}
-\caption{Four policies scored on the same evaluation demand, using base weights.}
-\label{fig:loss2x2}
-\end{figure}
-The four-way MILP runs use HiGHS 1.16 with 900-second limits. Recovered-input and
-raw-input gaps are 2.2\% and 11\%, respectively. The official M4 Gurobi plan is
-shown separately. Solver precision qualifies small between-policy differences.
+0.7\% on holdout. Under +25\%, losses are 1,452.5 (baseline) and 1,452.0 (MILP),
+effectively tied. The four-way HiGHS runs use 900 seconds; recovered and raw gaps
+are 2.2\% and 11\%. The official M4 Gurobi plan is shown separately.
+\par\endgroup
 
 \clearpage
-\section{Common-path performance and capacity diagnostic}
+\section{Common-path performance and capacity diagnostic}\label{sec:mcperformance}
 All policies are scored on corrected paths 11--2000, reserving paths 1--10 for
-planning diagnostics. Mean fill rates below average path-level ratios.
+planning diagnostics. Fill rates in Table~\ref{tab:mceval} are averages of path-level fill rates.
 Loss standard deviations measure variation across simulated weeks.
 \begin{table}[H]\centering
 \caption{Performance over 1,990 common MC paths. SD is the sample loss SD.}
@@ -441,60 +416,251 @@ $+11.36$ (95\% paired CI $[10.49,12.24]$), or 0.86\% of baseline loss.
 Baseline wins on 69.8\% of paths. For independent paths, the CI uses
 $\bar\Delta\pm1.96s_\Delta/\sqrt{1990}$. It is conditional on the simulation model.
 \begin{figure}[H]\centering
-\includegraphics[width=.66\linewidth]{figures/fig_milp_vs_baseline.pdf}
-\caption{Recovered-input MILP loss relative to baseline. The MC interval
-measures paired simulation sampling error.}\label{fig:milpvsbase}
+\includegraphics[width=.82\linewidth]{figures/01_incremental_loss_waterfall.pdf}
+\caption{Additional MC loss of the archived MILP relative to baseline. These are relative penalty points, not currency.}\label{fig:lossgap}
 \end{figure}
-Replanning on corrected quantile multipliers gives losses 1,342.5 (baseline)
-and 1,353.7 (MILP), retaining a 0.83\% MILP disadvantage. Changing three
-common multipliers alone leaves product-level inventory exposure unresolved.
+The $+11.36$ gap comprises shortage $+0.67$, expiration $+6.87$, carryover
+$+1.28$, and terminal inventory $+2.54$ points. Inventory-related penalties
+explain 94\% of the gap. Replanning on corrected multipliers still gives a
+0.83\% MILP disadvantage, so changing only the common demand level is insufficient.
 
-\subsection{A feasibility--service trade-off}
-Recovered baseline and MILP exceed storage at least once on every scoring path,
-on 14.5 and 15.9 store-days on average. Requiring storage feasibility on ten
-noisy planning paths gives a solver lower bound of 1,454.65 on those paths.
-The original baseline scores 1,247.8 there while allowing overflow.
-This demonstrates a cost of stricter scenario-wise feasibility relative to that
-benchmark. The ten-path incumbent has a 13.7\% gap and orders about 818 units.
-Its scoring loss is 1,795.6, 36\% above baseline. Its recorded metrics equal
-the repaired-baseline start. Thus incumbent quality and feasibility restrictions
-both matter when interpreting the diagnostic.
+\subsection{Matched-total demand-structure diagnostic}
+For each scoring path, preserve its weekly total $D_i$ but replace its shape by
+$\widetilde d^{(i)}_{spt}=\bar d_{spt}D_i/\sum_{s,p,t}\bar d_{spt}$.
+No plan is refitted. Under these counterfactual common-shape paths, baseline and
+archived MILP losses are 1,113.33 and 1,084.54; MILP is 2.59\% better.
+Restoring the original store-product-day variation changes the gap to $+0.86$\%.
+This controlled contrast supports demand-structure mismatch as a contributor;
+it does not validate the counterfactual demand model. The two-day FIFO mapping
+is unchanged, so inventory exposure responds to demand composition and timing.
 
 \clearpage
-\section{Recommendations and limits}
-\textbf{Prioritize demand correction.} Recovery has the largest measured effect
-in this evaluation design. Monitor availability alongside sales and validate
-recovery assumptions before setting replenishment targets.
+\begingroup
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\section{Decision diagnostics and executable receiving}\label{sec:diagnostics}
+\subsection{Separating assortment from delivery}
+Cross the two assortment lists with rule-based and optimized deliveries,
+holding forecasts, limits, weights and scenarios fixed. The rule retains its
+original capacity repair. Both new Gurobi runs fix selection and use feasible
+warm starts, 180 seconds, seed 21 and four threads.
+\begin{table}[H]\centering
+\caption{Controlled four-plan diagnostic. Losses use the common base weights.}
+\begin{tabular}{lllrr}\toprule
+Plan & Assortment & Delivery & Planning loss & MC loss\\\midrule
+A & Baseline & Rule & 1,276.45 & 1,320.48\\
+B & Archived MILP & Rule & 1,259.68 & 1,307.27\\
+C & Baseline & Reoptimized & 1,243.70 & 1,343.13\\
+D & Archived MILP & Reoptimized & 1,229.59 & 1,335.61\\\bottomrule
+\end{tabular}\label{tab:cross}\end{table}
+New gaps are 1.62\% and 1.68\%. Within both assortments, optimization improves
+planning loss but worsens MC loss against the rule. Hybrid B improves MC loss
+by 1.00\% versus A (paired difference $-13.21$, 95\% CI $[-13.61,-12.81]$),
+but is exploratory. Matching the archived MILP's dispatch volume to A instead
+raises MC loss to 1,365.87; reducing total volume alone does not resolve the gap.
+Comparisons concern obtained feasible plans, not proven conditional optima.
 
-\textbf{Pilot assortment and usable space.} Test 25 products per store, assess
-incremental handling costs, and measure service and expiry. Storage expansion
-merits assessment before extra supply at current settings. Protect current supply
-reliability, since contraction materially reduces modeled service.
+\subsection{Enforcing the same physical receiving rule}
+Before sales, accept only arrivals that fit after observed old stock $o$:
+\[
+\widetilde q_{spt}=q_{spt}\min\!\left\{1,
+\frac{(C_{st}-\sum_p o_{spt})_+}{\sum_p q_{spt}}\right\},\qquad
+r_{spt}=q_{spt}-\widetilde q_{spt}.
+\]
+If planned arrivals sum to zero, accepted arrivals are zero. FIFO then uses
+accepted stock. Rejected dispatch still consumes regional supply. This rule uses
+past inventory, not today's realized demand, and leaves no capacity violation.
+\begin{table}[H]\centering
+\caption{MC receiving diagnostic: original baseline, hybrid, and archived MILP.}
+\begin{tabular}{lrrrr}\toprule
+Policy & Fill rate & Rejected units & Loss, $\gamma=0$ & Loss, $\gamma=1$\\\midrule
+Baseline & 75.58\% & 49.51 & 1,459.90 & 1,509.42\\
+Hybrid B & 75.66\% & 51.61 & 1,455.44 & 1,507.04\\
+Archived MILP & 75.11\% & 60.28 & 1,494.36 & 1,554.64\\\bottomrule
+\end{tabular}\end{table}
+Here $\gamma\sum r$ is an illustrative additional rejection penalty. With free
+rejection the archived MILP disadvantage grows to 2.36\%; at $\gamma=1$, it is
+3.00\%. Hybrid gains also narrow. Thus the execution convention matters, and
+allowing unpriced overflow was optimistic for both policies.
 
-\textbf{Specify operational recourse before deployment.} The current MILP shows
-limited out-of-sample benefit relative to the recovered baseline. Use this
-baseline as a practical reference while defining how stores reject, discard, or
-reschedule excess stock. A follow-up MILP can price these actions and allow
-information-consistent adaptive deliveries. Apply identical operating rules when
-comparing policies. Overflow costs and physical capacities must be measured.
+\par\endgroup
+\clearpage
+\begingroup
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{5pt}
+\renewcommand{\arraystretch}{1.0}
+\section{Value-aware reoptimization}\label{sec:valueopt}
+\subsection{Objective extension and fair benchmark}
+We reoptimize all selection and delivery decisions under explicit product-value
+priorities. Let $\eta_p>0$ denote a hypothetical per-unit
+shortage-value multiplier, normalized to mean one across products. Replace
+objective (1) by
+\begin{equation}
+\min J_\eta=\sum_\omega\pi_\omega\!\left[
+\sum_{s,p,t}(\alpha\eta_pu_{spt\omega}+\beta w_{spt\omega})
++h\sum_{s,p}\sum_{t=1}^{6}\ell_{spt\omega}
++\tau\sum_{s,p}\ell_{sp7\omega}\right].
+\end{equation}
+Constraints (2)--(11), forecasts, capacities and other weights are unchanged.
+Three seed-21 product groups rotate high-value status at 2:1 and 5:1 ratios.
+All six predefined profiles are reported; none is selected for favorable results.
+They express relative shortage priorities, not observed prices or profit margins.
 
-\textbf{Limits.} Anonymous products, normalized resource use, assumed shelf life
-and penalties, eight calibration weeks, one holdout week, and nonzero MIP gaps
-qualify business interpretation. Evaluation demand shares recovery assumptions
-with planning. Monte Carlo precision does not eliminate demand-model error.
-Joint assortment--capacity investment effects remain to be tested.
+For each profile, the value-aware baseline ranks items by $\eta_p$ times
+May 29--June 25 recovered demand, then uses the original forecast-ordering,
+supply scaling and planning-capacity repair rules. Thus both methods know the
+same values and demand information. Each Gurobi run uses 60 seconds, seed 21,
+four threads, and feasible starts from that baseline and the original Gurobi plan.
+All plans are generated before loading evaluation demand. Achieved gaps are
+2.63\%--6.28\%; independent FIFO scoring reconciles every solver objective.
 
-\section{Code, data, and AI-use disclosure}
-The public code and data repository is
+\subsection{Results across all six value profiles}
+\begin{table}[H]\centering
+\caption{MC value-loss comparison. Negative changes favor MILP. Receiving-rule changes use $\gamma=0$. Levels are comparable within each profile.}
+\begin{tabular}{lrrrrr}\toprule
+Profile & Baseline $J_\eta$ & MILP $J_\eta$ & Change & With rejection & Gap\\\midrule
+G1, 2:1 & 1,258.87 & 1,264.19 & +0.42\% & +1.06\% & 3.03\%\\
+G1, 5:1 & 1,067.16 & 1,000.52 & -6.24\% & -7.04\% & 6.28\%\\
+G2, 2:1 & 1,185.82 & 1,184.04 & -0.15\% & +1.35\% & 2.69\%\\
+G2, 5:1 & 908.89 & 854.22 & -6.02\% & -5.48\% & 4.59\%\\
+G3, 2:1 & 1,262.56 & 1,259.24 & -0.26\% & +1.01\% & 2.63\%\\
+G3, 5:1 & 1,111.66 & 1,037.06 & -6.71\% & -7.43\% & 5.64\%\\
+\bottomrule\end{tabular}\label{tab:valueopt}\end{table}
+At 5:1, all three groups show lower MC loss: improvements are 6.02\%--6.71\%
+under the original convention and 5.48\%--7.43\% with arrival rejection. They
+remain favorable when rejection costs one additional point per unit.
+At 2:1, original-convention differences range from $-0.26$\% to $+0.42$\%,
+and all three MILP plans are worse with rejection ($+1.01$\%--$+1.35$\%).
+Thus optimization's benefit depends on the business priorities and execution rule.
+
+Retail products can differ in contribution margin, spoilage exposure and the
+service consequences of stockouts. Where these differences are material, joint
+assortment and stocking optimization can allocate scarce resources more effectively
+than a simple value-ranked rule, as illustrated by our tested 5:1 profiles.
+Selling price alone does not determine the appropriate shortage priority.
+These are conditional gains, not evidence of actual SKU margins, a universal
+value-ratio threshold, realized financial returns or independently validated
+performance. Values are assumed, MC paths reused and solutions time-limited.
+Detailed intervals, holdout scores, service rates and rejections are retained in
+the code package.
+\par\endgroup
+
+\clearpage
+\section{Conclusions, limitations, and future directions}
+\subsection{Conclusions: findings and operational relevance}
+We modeled weekly assortment and replenishment for 29 products in three
+Dingdong stores using stockout-adjusted demand and a scenario MILP with shared
+supply, storage, FIFO and an assumed two-day life. The original Gurobi plan
+has verified loss 1,229.31 and a 1.35\% optimality gap.
+
+Within this evaluation design, demand recovery produces the most consistent
+gain: baseline MC loss falls by 21.9\%. The original uniform-priority MILP,
+however, loses 0.86\% against the recovered baseline. Controlled diagnostics
+point to sensitivity to demand composition and inventory timing, not simply
+excess total delivery. MILP selection combined with rule-based deliveries is a
+promising alternative, although its advantage narrows under physical receiving
+constraints. With hypothetical 5:1 shortage-value differences, value-aware joint
+optimization outperforms a value-aware baseline in all three tested groups,
+including under arrival rejection. At 2:1 the gains are not robust.
+
+In retail planning, differences in contribution margin, spoilage exposure and
+availability commitments can justify allocating scarce stock by economic and
+service priorities rather than quantity alone. Our experiments illustrate the
+potential advantage of coordinated optimization in such settings; they do not
+measure Dingdong's actual product values or prove realized profit gains.
+MILP can also contribute through individual decision modules: current evidence
+supports retaining its assortment recommendations alongside a transparent
+replenishment rule as a candidate policy. The full fixed-delivery strategy needs
+further improvement. For managers, the practical use is decision support with
+explicit priorities, feasible receiving plans and monitored service--waste
+trade-offs, rather than immediate replacement of operating judgment.
+
+\subsection{Limitations and implementation challenges}
+Demand is recovered rather than directly observed, and planning and evaluation
+share recovery assumptions. Eight calibration weeks, one holdout week, reused
+MC paths and nonzero MIP gaps limit generalization. Anonymous products and
+normalized quantities cannot establish actual margins, physical space or
+investment returns; assumed 5:1 priorities are not an empirical retail threshold.
+Uniform shelf life, fixed deliveries and omitted substitution or transfers also
+simplify store operations. Proportional arrival rejection is one feasible rule,
+but actual supplier returns, disposal, handling and customer-service costs are unknown.
+
+Resource conclusions depend on calibration. Store capacities total 144.59,
+close to regional supply 144.43; since $\sum_{s,p}q_{spt}\leq\sum_s C_{st}$,
+a 20\% supply expansion makes that row redundant at fixed store limits.
+This proxy geometry cannot establish the value of procurement or warehouse
+investment in practice. Independent policy tests and measurement of operating
+costs are therefore needed. Upstream reproduction limits are documented in
+Section~\ref{sec:repro}.
+
+\subsection{Prioritized path to practical use}
+With retailer access, obtain unit contribution margins, SKU shelf lives and space
+requirements, and waste/return costs; resolve quantity conversion and measure
+usable storage and replenishment lead times.
+Then run a limited shadow pilot on fresh weeks, comparing the hybrid and
+value-aware MILP with a value-aware rule under identical resource and receiving
+conditions. Track value-weighted availability, expiry, rejected goods and
+contribution after incremental handling and disposal costs.
+
+Next test rolling-horizon replenishment using observed inventory, product-specific
+lifetimes and explicit receiving or transfer options. Assess assortment--space
+investments jointly with their implementation costs. Test capacity reserves
+against unchanged physical limits; delivery-time buffers require lead-time data.
+These proposed steps require fresh operational validation and evidence of
+net benefit before deployment.
+
+\clearpage
+\section{Reproducibility and submission record}\label{sec:repro}
+The code and data location is
 \url{https://github.com/zhangjiayue-luna/ieor4004-group21l}.
-The M5 files identify original planning data, corrected MC paths, saved policies,
-sensitivity outputs, and v3 evaluation code. Gurobi requires a user-supplied license.
-Reported plans and scoring inputs are retained for reproducing the tables.
+The final distribution includes \texttt{REPRODUCIBILITY.txt}, an executed
+\texttt{Group21L\_M6\_Results.ipynb}, model and evaluation code, original inputs,
+fixed-assortment plans, solver records, diagnostic outputs and report sources.
+All commands below run from the code-package root.
+
+\textbf{1. Install.} Use Python 3.10+ and
+\texttt{python -m pip install -r requirements.txt}. Recorded new solves use
+Gurobi 13.0.3, four threads and seed 21. A valid personal license is needed only
+for new Gurobi solves; no credentials are distributed.
+
+\textbf{2. Check inputs.} Run \texttt{python verify\_submission.py}. It verifies
+file hashes and required data layouts. Training ends June 25; holdout is
+June 26--July 2. Planning files contain 609 forecasts and 1,827 scenario rows.
+The supplied MC file has 2,000 complete 609-value paths; scoring excludes 1--10.
+Hypothetical value weights are explicitly marked as assumptions.
+
+\textbf{3. Reproduce recorded results.} Run \texttt{python reproduce\_m6.py}.
+It audits model balances, replays archived scores and six value-aware cases,
+and regenerates diagnostic figures without new solves. Metric checks use
+$10^{-7}$ tolerance and export \texttt{m6\_verification.json}.
+The guide maps every analysis to its inputs, scripts and outputs.
+
+\textbf{4. Optional new solves.} Run
+\texttt{python diagnostics/diagnostic\_audit.py --repo . \textbackslash}\linebreak
+\texttt{--solve-fixed --time-limit 180}
+for fixed-assortment plans. For six value profiles run
+\texttt{python value\_optimization.py --solve --time-limit 60}. Both write to
+separate experiment folders. Original scripts provide M4 and sensitivity re-solves. Time-limited incumbents may differ across machines. Compare objectives,
+bounds and gaps, rather than requiring bitwise-identical new plans. Keep diagnostic
+planning paths separate from scoring paths. This report does not tune new policies
+on scoring outcomes or claim independently validated hybrid performance.
+
+\textbf{5. Rebuild the report.} Upload the supplied Overleaf ZIP, choose
+\texttt{main.tex} and XeLaTeX. The checked document has 12 pages including
+references, 11pt text, single spacing and 1-inch margins.
+
+\textbf{Reproduction boundary.} Supplied MC paths and forecasts are retained as
+versioned inputs. The original path-generation script and all eight cutoff
+recovery files were not supplied; independent regeneration of those upstream
+inputs is therefore not claimed. Canonical supplementary scores are regenerated
+from saved plans, and superseded ten-path diagnostics are separated from current
+results with provenance notes. No reported result depends on the stale archives.
 
 \textbf{AI-use disclosure.} AI assisted reference search, code implementation,
-visualization, numerical reconciliation, and report organization and wording.
-Team members are responsible for understanding the submitted methods and code,
-reviewing the assumptions, and the final interpretation.
+controlled diagnostics, visualizations, numerical checks, and report wording.
+Team members are responsible for understanding and reviewing all submitted code,
+assumptions and conclusions. Hypothetical business weights are identified explicitly.
 
 \section*{References}
 Chen, L.-M., \& Sapra, A. (2013). Joint inventory and pricing decisions for
