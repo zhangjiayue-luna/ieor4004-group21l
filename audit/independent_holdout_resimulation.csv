@@ -1,0 +1,11 @@
+policy,path,max_error
+B-raw,holdout,1.4210854715202004e-14
+B-raw,holdout_plus25,3.552713678800501e-15
+M-raw,holdout,1.1102230246251565e-16
+M-raw,holdout_plus25,3.552713678800501e-15
+B-rec,holdout,2.842170943040401e-14
+B-rec,holdout_plus25,2.842170943040401e-14
+M-rec,holdout,7.105427357601002e-15
+M-rec,holdout_plus25,0.0
+M-rec-Gurobi,holdout,0.0
+M-rec-Gurobi,holdout_plus25,2.2737367544323206e-13

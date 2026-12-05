@@ -1,0 +1,1 @@
+Isolated Python 3.12.2 kernel; final notebook: 8 code cells executed, 0 errors. No valid Gurobi license was supplied. This verifies saved-plan replay, not new optimization solves.

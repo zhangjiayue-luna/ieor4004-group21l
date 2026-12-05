@@ -1,0 +1,91 @@
+Report figures and verified summary tables are available in figures/ and results/.
+      policy  n_paths  fill_rate   unmet  unmet_unselected  expired  carryover  day7_stock     loss  loss_ci_low  loss_ci_high  loss_p5  loss_p50  loss_p95  share_paths_cap_exceeded  mean_cap_days_over  mean_cap_max_over
+       B-raw     1990      0.717 331.954           133.186    3.442     87.267      18.894 1690.113     1674.695      1705.531 1169.410  1664.318  2302.982                     0.834               4.115              3.874
+       M-raw     1990      0.722 325.240           134.654   11.604    125.254      22.020 1673.865     1659.211      1688.518 1175.956  1646.897  2255.857                     1.000               6.968              6.641
+       B-rec     1990      0.784 253.832           134.155    5.590    148.933      31.896 1320.484     1307.184      1333.785  902.771  1285.171  1876.018                     1.000              14.509             14.135
+       M-rec     1990      0.784 253.966           129.349   12.459    155.347      36.982 1331.849     1319.086      1344.611  929.659  1295.434  1863.819                     1.000              15.861             15.255
+M-rec-Gurobi     1990      0.784 253.150           129.349   14.980    158.650      36.830 1330.876     1318.200      1343.551  931.234  1295.141  1864.148                     1.000              16.361             15.165
+        B-mc     1990      0.780 258.743           134.155    5.183    142.288      30.224 1342.468     1328.903      1356.032  911.110  1308.488  1906.246                     1.000              13.762             12.929
+        M-mc     1990      0.780 258.512           129.349   12.748    154.634      34.872 1353.668     1340.743      1366.594  943.521  1319.133  1888.018                     1.000              15.893             14.010
+     B-saa10     1990      0.697 354.995           134.155    1.551     65.630      11.936 1795.620     1779.163      1812.078 1218.719  1772.909  2438.714                     0.323               0.787              1.055
+     M-saa10     1990      0.697 354.995           134.155    1.551     65.630      11.936 1795.620     1779.163      1812.078 1218.719  1772.909  2438.714                     0.323               0.787              1.055
+              comparison  mean_diff   ci_low  ci_high  pct_of_second  share_paths_first_better
+       M-rec minus B-rec     11.364   10.486   12.243          0.861                     0.302
+M-rec-Gurobi minus B-rec     10.391    9.433   11.349          0.787                     0.318
+       M-raw minus B-raw    -16.248  -17.268  -15.229         -0.961                     0.764
+       B-rec minus B-raw   -369.629 -372.254 -367.004        -21.870                     1.000
+       M-rec minus M-raw   -342.016 -344.451 -339.581        -20.433                     1.000
+         M-mc minus B-mc     11.201   10.240   12.162          0.834                     0.321
+        M-mc minus M-rec     21.820   21.120   22.519          1.638                     0.086
+     M-saa10 minus B-rec    475.136  471.400  478.872         35.982                     0.001
+              count       mean       std
+policy                                  
+B-mc           1990  1342.4676  308.7348
+B-raw          1990  1690.1132  350.9103
+B-rec          1990  1320.4844  302.7124
+B-saa10        1990  1795.6205  374.5808
+M-mc           1990  1353.6683  294.1875
+M-raw          1990  1673.8647  333.5175
+M-rec          1990  1331.8487  290.4711
+M-rec-Gurobi   1990  1330.8758  288.4915
+M-saa10        1990  1795.6205  374.5808
+Verified scoring matches the archived v3 results.
+             regime              policy      loss  fill_rate  expired  rejected  loss_reject_cost_1
+ overflow_permitted           A_rule_zB 1320.4844     0.7838   5.5895    0.0000           1320.4844
+reject_new_arrivals           A_rule_zB 1459.9021     0.7558   2.8124   49.5133           1509.4154
+ overflow_permitted     D_archived_MILP 1331.8487     0.7836  12.4586    0.0000           1331.8487
+reject_new_arrivals     D_archived_MILP 1494.3593     0.7511   8.5856   60.2757           1554.6350
+ overflow_permitted   G_archived_Gurobi 1330.8758     0.7843  14.9801    0.0000           1330.8758
+reject_new_arrivals   G_archived_Gurobi 1494.8113     0.7515  10.7452   60.8986           1555.7099
+ overflow_permitted           B_rule_zM 1307.2717     0.7862   6.0087    0.0000           1307.2717
+reject_new_arrivals           B_rule_zM 1455.4368     0.7566   3.0771   51.6082           1507.0450
+ overflow_permitted F_MILP_equal_volume 1365.8717     0.7770  11.4451    0.0000           1365.8717
+reject_new_arrivals F_MILP_equal_volume 1502.9537     0.7496   8.3866   50.5234           1553.4771
+ overflow_permitted            C_opt_zB 1343.1258     0.7822  14.5989    0.0000           1343.1258
+reject_new_arrivals            C_opt_zB 1504.5754     0.7498  10.1804   60.5045           1565.0800
+ overflow_permitted            E_opt_zM 1335.6080     0.7834  14.4744    0.0000           1335.6080
+reject_new_arrivals            E_opt_zM 1500.7676     0.7504  10.3579   60.8323           1561.5999
+Archived MC scores independently reproduced; outputs: /private/tmp/group21l-m6-repro-audit-1204/package/diagnostics/tables
+Saved four diagnostic figures in /private/tmp/group21l-m6-repro-audit-1204/package/diagnostics/figures
+                      case dataset              regime  mean_diff   ci_low  ci_high  pct_of_baseline  mean_diff_reject_1  share_paths_milp_better
+hypothetical_group1_ratio2      MC  overflow_permitted     5.3247   3.6053   7.0442           0.4230              5.3247                   0.4302
+hypothetical_group1_ratio2      MC reject_new_arrivals    14.7497  13.4669  16.0325           1.0584             23.8067                   0.2879
+hypothetical_group1_ratio5      MC  overflow_permitted   -66.6343 -69.9066 -63.3620          -6.2441            -66.6343                   0.7965
+hypothetical_group1_ratio5      MC reject_new_arrivals   -84.2281 -86.7594 -81.6969          -7.0438            -80.8458                   0.9367
+hypothetical_group2_ratio2      MC  overflow_permitted    -1.7800  -3.1627  -0.3973          -0.1501             -1.7800                   0.5095
+hypothetical_group2_ratio2      MC reject_new_arrivals    17.4074  16.3414  18.4734           1.3461             28.9078                   0.2291
+hypothetical_group2_ratio5      MC  overflow_permitted   -54.6759 -56.9033 -52.4486          -6.0157            -54.6759                   0.8583
+hypothetical_group2_ratio5      MC reject_new_arrivals   -54.8093 -56.5512 -53.0673          -5.4759            -46.4011                   0.9296
+hypothetical_group3_ratio2      MC  overflow_permitted    -3.3243  -5.0339  -1.6147          -0.2633             -3.3243                   0.5241
+hypothetical_group3_ratio2      MC reject_new_arrivals    14.2621  12.9959  15.5282           1.0142             25.1002                   0.3060
+hypothetical_group3_ratio5      MC  overflow_permitted   -74.6013 -78.1165 -71.0861          -6.7108            -74.6013                   0.8126
+hypothetical_group3_ratio5      MC reject_new_arrivals   -94.2603 -96.9679 -91.5527          -7.4298            -90.6980                   0.9397
+{
+  "immutable_files_verified": 51,
+  "forecast_rows": 609,
+  "planning_scenario_rows": 1827,
+  "mc_paths": 2000,
+  "scoring_paths": 1990,
+  "receiving_mass_balance_test": "PASS",
+  "input_schema_checks": "PASS",
+  "fixed_solves_feasibility_and_objective": "PASS",
+  "value_optimization_cases_verified": 6
+}
+{
+  "immutable_files_verified": 51,
+  "forecast_rows": 609,
+  "planning_scenario_rows": 1827,
+  "mc_paths": 2000,
+  "scoring_paths": 1990,
+  "receiving_mass_balance_test": "PASS",
+  "input_schema_checks": "PASS",
+  "fixed_solves_feasibility_and_objective": "PASS",
+  "value_optimization_cases_verified": 6,
+  "archived_mc_reproduced": true,
+  "final_diagnostic_records_verified": 70,
+  "value_optimization_records_verified": 96,
+  "maximum_diagnostic_metric_error": 1.8189894035458565e-12,
+  "upstream_forecast_and_mc_generation_reproduced": false,
+  "reproduction_scope": "Retained forecasts, scenarios, MC paths and feasible plans to report results",
+  "status": "PASS"
+}
