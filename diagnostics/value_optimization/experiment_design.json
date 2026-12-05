@@ -1,0 +1,22 @@
+{
+  "cases": [
+    "hypothetical_group1_ratio2",
+    "hypothetical_group1_ratio5",
+    "hypothetical_group2_ratio2",
+    "hypothetical_group2_ratio5",
+    "hypothetical_group3_ratio2",
+    "hypothetical_group3_ratio5"
+  ],
+  "choice": "all six predefined rotating-group cases; no outcome filtering",
+  "objective": "alpha*v_p*unmet + beta*expired + h*carryover + tau*terminal",
+  "unchanged_penalties": {
+    "alpha": 5,
+    "beta": 1,
+    "h": 0.2,
+    "tau": 0.5
+  },
+  "baseline": "top 20 by value times May29-Jun25 recovered demand; same forecast, proportional supply scaling and planning-capacity repair",
+  "data_cutoff": "2024-06-25",
+  "evaluation_used_for_plan_construction": false,
+  "unit": "hypothetical relative values, not observed prices or monetary profit"
+}
