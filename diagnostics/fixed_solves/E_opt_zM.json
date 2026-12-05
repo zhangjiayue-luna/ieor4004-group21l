@@ -1,0 +1,11 @@
+{
+  "status": 9,
+  "objective": 1229.589329048345,
+  "bound": 1208.966694245758,
+  "gap": 0.016771969563649517,
+  "runtime": 180.271723985672,
+  "assortment_fixed": true,
+  "seed": 21,
+  "threads": 4,
+  "time_limit": 180.0
+}
