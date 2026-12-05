@@ -9,9 +9,9 @@
   },
   "M-saa10": {
     "status": "Time limit reached",
-    "objective": 5532.82615,
+    "objective": 1685.591419490225,
     "bound": 1454.6469555898857,
-    "gap": 0.7370878975494494,
+    "gap": 0.1370109394423616,
     "vars": 61596,
     "rows": 86089,
     "planning_paths": [
@@ -25,6 +25,8 @@
       8,
       9,
       10
-    ]
+    ],
+    "provenance": "Reported feasible-plan upper bound reconciled from plans_all.csv; lower bound retained from supplied solver records. Not represented as a new solve.",
+    "gap_definition": "(archived feasible-plan loss - reported lower bound) / archived feasible-plan loss"
   }
 }
