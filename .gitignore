@@ -5,3 +5,9 @@ __pycache__/
 .env
 *.lic
 .DS_Store
+
+.hf_cache/
+.matplotlib/
+reproduction_runs/
+project_verification.json
+latex/

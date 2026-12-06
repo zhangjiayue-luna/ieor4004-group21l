@@ -1,5 +1,5 @@
 {
-  "immutable_files_verified": 51,
+  "immutable_files_verified": 72,
   "forecast_rows": 609,
   "planning_scenario_rows": 1827,
   "mc_paths": 2000,
@@ -11,8 +11,8 @@
   "archived_mc_reproduced": true,
   "final_diagnostic_records_verified": 70,
   "value_optimization_records_verified": 96,
-  "maximum_diagnostic_metric_error": 0.0,
-  "upstream_forecast_and_mc_generation_reproduced": false,
+  "maximum_diagnostic_metric_error": 1.8189894035458565e-12,
+  "upstream_generation_executed_by_this_command": false,
   "reproduction_scope": "Retained forecasts, scenarios, MC paths and feasible plans to report results",
   "status": "PASS"
 }

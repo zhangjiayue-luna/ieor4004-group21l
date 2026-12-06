@@ -2,13 +2,12 @@ GROUP 21L — FINAL REPORT REPRODUCIBILITY GUIDE
 
 Scope and provenance
 --------------------
-The package reproduces report results from retained demand forecasts, planning
-scenarios, corrected Monte Carlo paths and saved feasible plans. It does not
-claim independent regeneration of upstream demand recovery/forecast calibration
-or MC paths from raw hourly data. The generation script and all eight cutoff
-recovery files were not supplied by the demand team. They should be added if
-available; supplied input snapshots remain sufficient for the recorded-plan
-analyses documented here.
+The repository includes source-data recovery, all eight cutoff snapshots, indexed7
+forecasting, corrected MC generation, and scoring of saved feasible plans. The public
+FreshRetailNet source is pinned to revision c374e85975c82816c495acfa904cc55ab14a47d3.
+No new optimization solve is needed for exact reconstruction of recorded scores.
+Run python reproduce_project.py from the repository root for the complete chain.
+The report PDF is submitted separately through Canvas; report sources are excluded.
 
 All sales, deliveries, demand and inventory quantities use the dataset's global
 normalized quantity scale. sale_amount is NOT revenue. Penalties are relative
@@ -34,6 +33,7 @@ plans. No license files or credentials are included. Optional baseline HiGHS
 re-solves require highspy and SciPy, both declared in requirements.txt. Gurobi is
 pinned to 13.0.3 to match recorded solves and avoid requiring a newer license.
 Pandas must be at least 2.2 because optional evaluation scripts use include_groups.
+The datasets dependency is also declared for public raw-data recovery.
 A clean-environment replay audit is documented in audit/reproduction_audit.json.
 
 3. Verify the retained inputs
@@ -49,6 +49,24 @@ planning constraints and their recorded Gurobi objectives.
 input_manifest.csv covers immutable data and archived plan/solver inputs.
 file_manifest.csv records the distribution snapshot; regenerated plot PDFs may
 have different creation metadata even when their plotted values are identical.
+
+3a. Rebuild the complete upstream chain (included)
+--------------------------------------------------
+    python reproduce_project.py
+
+This executes run_upstream.py, then reproduce_m6.py. The first run downloads public
+raw data; subsequent runs can use the .hf_cache/ cache or an existing HF_HOME.
+No Hugging Face login is required. demand_recovery/ contains all recovery scripts;
+mc_simulation/code/ contains forecast, path-generation and figure scripts;
+mc_simulation/data/ contains the 11 recovery snapshots plus planning scenarios.
+The wrapper checks every generated recovery CSV against its supplied snapshot,
+forecasts and scenarios within floating-point tolerance, and the complete generated
+MC CSV against data/mc_paths.csv. It scores all archived plans on paths 11–2000.
+Generated upstream data/logs are separated under reproduction_runs/upstream/.
+The final root project_verification.json records both upstream and downstream PASS.
+Use python run_upstream.py to rebuild only the upstream inputs and MC scoring.
+Do not use --skip-recovery for a fresh reproduction; it is only for repeat analysis
+when recovery outputs already exist in reproduction_runs/upstream/recovery/.
 
 4. Reproduce decision scores and figures from retained inputs
 -------------------------------------------------------------
@@ -167,21 +185,23 @@ The hybrid was examined during post-hoc diagnosis on existing evaluation paths.
 Its gains are promising, not independently validated. Receiving costs are assumed.
 Assortment/storage recommendations remain conditional on proxy capacities and
 uniform shelf lives. Actual monetary conclusions require real prices/margins and
-normalization conversion information. Upstream path-generation source remains a
-known provenance gap; this distribution is honest about that scope.
+normalization conversion information. Raw-data recovery and path-generation sources are included; estimated uncensored
+demand and the limited calibration sample remain substantive modeling limitations.
 
 Value-experiment service conventions: planning fill rates are ratios of probability-weighted sales to demand; MC service rates average path-level ratios. Both quantity and value denominators are retained. Percentage improvements compare methods within a profile, not loss levels across different priority profiles.
 
 11. Precise reproduction boundary and rounding
 ----------------------------------------------
-The historical recovered-demand tables, holdout recovery, and original MC paths
-are retained inputs. Their raw-hourly recovery and eight-week calibration cannot
-be independently regenerated without the missing upstream scripts/cutoff files.
-Forecast values CAN be reconstructed from recovered_demand.csv using
-evaluation.point_forecast; the loader independently verifies that rule to 1e-9.
-The original planning multipliers are fixed calibration inputs; re-estimating them
-is outside this distribution. MC calibration/leave-one-week-out coverage in the
-report is attributed to the supplied method description, not independently rerun.
+The full data-generation chain is supplied and has been executed. Regenerated
+training/holdout recovery and eight cutoff CSVs match their snapshots exactly.
+The indexed7 forecasts, original planning scenarios and MC scenarios agree within
+1e-10; small last-digit differences can arise from numeric library versions.
+MC NPZ files store float32; the evaluation CSV uses four decimals. run_upstream.py
+performs that conversion explicitly and verifies equality to the submitted paths.
+All eight origin-specific forecasts are checked as leak_free. Backtest validation
+outcomes remain full-period recovered-demand estimates, not true observed demand.
+reproduce_m6.py alone does not run upstream generation and labels its command
+scope accordingly; reproduce_project.py records the complete chain as reproduced.
 
 Historical Table 1 uses decimal round-half-up at two decimals. Store 235's mean
 is 39.305 normalized units/day and is shown as 39.31; binary floating-point or

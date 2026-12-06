@@ -22,7 +22,23 @@ This repository contains code, data and computational results. The report PDF is
   `evaluation/code/`: original model and common evaluation implementations.
 - `archive/`: superseded supplementary computational records, not active results.
 
-## Reproduce recorded results
+## Reproduce the complete data and scoring chain
+
+```bash
+python -m pip install -r requirements.txt
+python reproduce_project.py
+```
+
+This downloads the pinned public FreshRetailNet revision on the first run, rebuilds recovered demand, all eight cutoff files and both holdout files, regenerates forecasts and MC paths, checks them against submitted inputs, and verifies all saved-plan scores and diagnostics. No solver license is required for this workflow. Generated upstream files are written to `reproduction_runs/upstream/`; submitted inputs remain unchanged. A successful run writes `project_verification.json`. New optimization solves are separate and require a personal Gurobi license.
+
+- `demand_recovery/`: shared recovery code, M3/M4/M5 scripts and running instructions.
+- `mc_simulation/code/`: forecast, MC generation and figure scripts.
+- `mc_simulation/data/`: all eight cutoff files, recovered training demand, both holdout files and planning-scenario snapshot.
+- `mc_simulation/README_run.md`: standalone MC commands.
+- `run_upstream.py`: rebuild and validate upstream data and common-path scoring.
+- `audit/complete_project_reproduction.json`: recorded full-chain verification.
+
+## Reproduce recorded results only
 
 From this root folder:
 
@@ -59,11 +75,7 @@ prices or currency. The hybrid uses MILP selection with rule-based deliveries;
 its improvements on reused evaluation paths require independent validation. The report explicitly treats optimization as a possible contributor through decision modules; the complete fixed-delivery policy requires further improvement.
 A common arrival-rejection rule enforces physical capacity for all policies.
 
-This package replays retained forecasts and supplied MC paths. The upstream
-MC-generation script and all eight cutoff recovery files were not supplied;
-independent reconstruction of those upstream inputs is not claimed. Old ten-path
-supplementary artifacts are segregated with provenance notes; central report
-results do not rely on them.
+The upstream recovery and MC-generation code and all eight cutoff snapshots are now included. Public raw data are pinned to revision `c374e85975c82816c495acfa904cc55ab14a47d3`. MC generation uses seed 21, all eight origin-specific recovery files, and 2,000 paths. The scoring representation rounds float32 NPZ demand to four decimal places after float64 conversion, matching the submitted CSV. Paths 1–10 are reserved; 1,990 paths are scored. Recovered demand is an estimate, not observed uncensored demand. The eight-week calibration is small, and fresh-week policy validation is still needed. Superseded ten-path artifacts remain historical only.
 
 AI assisted coding, diagnostics, checks, figures and writing. Team members retain
 responsibility for submitted methods, assumptions, interpretation and code.

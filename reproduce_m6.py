@@ -42,7 +42,7 @@ def main():
     verification.update(archived_mc_reproduced=True,final_diagnostic_records_verified=len(reference),
                         value_optimization_records_verified=len(value_reference),
                         maximum_diagnostic_metric_error=maximum,
-                        upstream_forecast_and_mc_generation_reproduced=False,
+                        upstream_generation_executed_by_this_command=False,
                         reproduction_scope='Retained forecasts, scenarios, MC paths and feasible plans to report results',
                         status='PASS')
     (ROOT/'m6_verification.json').write_text(json.dumps(verification,indent=2)+'\n')
