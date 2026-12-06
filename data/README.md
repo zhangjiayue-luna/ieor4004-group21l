@@ -16,4 +16,4 @@ sale_amount is globally normalized sales QUANTITY, not monetary revenue. discoun
 
 Matched-total diagnostic demand is generated deterministically from mc_paths.csv and fc; it is a counterfactual evaluation, not additional observed data. No current-day demand is used to construct receiving decisions.
 
-Original forecast and MC-generation source files and all eight cutoff recovery files were not supplied. Reproduction is from these retained input tables; independent generation from raw hourly records is not claimed.
+Original forecasting and MC-generation code, all eight cutoff snapshots, and raw-data recovery code are included under mc_simulation/ and demand_recovery/. Run python reproduce_project.py from the repository root to rebuild and check the complete data/scoring chain. Public raw data are downloaded from the pinned Hugging Face revision.
