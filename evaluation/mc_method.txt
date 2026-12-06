@@ -1,5 +1,5 @@
 Supplied demand-team Monte Carlo method notes (converted from the supplied LaTeX section).
-These notes describe the method; they do not supply the missing generation script.
+These notes describe the method. Executable generation code is supplied in mc_simulation/code/ and recovery code in demand_recovery/. Use the root reproduction guide for the current commands.
 
 
 Demand uncertainty and Monte Carlo simulation
