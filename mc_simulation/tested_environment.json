@@ -1,0 +1,17 @@
+{
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "datasets": "5.2.0",
+    "pyarrow": "26.0.1",
+    "huggingface_hub": "2.6.0"
+  },
+  "dataset_id": "Dingdong-Inc/FreshRetailNet-50K",
+  "downloaded_revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "raw_source_splits": {
+    "train": 4500000,
+    "eval": 350000
+  }
+}
