@@ -1,56 +1,17 @@
 {
-  "audit_date": "2026-12-04",
-  "method": "Fresh ZIP extraction into isolated Python venv without system site packages; replay with deliberately nonexistent Gurobi license file; final notebook executed from a fresh kernel in that environment.",
-  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
-  "tested_versions": {
-    "numpy": "2.5.5",
-    "pandas": "3.1.2",
-    "scipy": "1.18.1",
-    "matplotlib": "3.11.2",
-    "gurobipy": "13.0.3",
-    "highspy": "1.16.1",
-    "nbclient": "0.11.0",
-    "jupyterlab": "4.6.7"
-  },
-  "saved_plan_replay": {
-    "immutable_files_verified": 51,
-    "forecast_rows": 609,
-    "planning_scenario_rows": 1827,
-    "mc_paths": 2000,
-    "scoring_paths": 1990,
-    "receiving_mass_balance_test": "PASS",
-    "input_schema_checks": "PASS",
-    "fixed_solves_feasibility_and_objective": "PASS",
-    "value_optimization_cases_verified": 6,
-    "archived_mc_reproduced": true,
-    "final_diagnostic_records_verified": 70,
-    "value_optimization_records_verified": 96,
-    "maximum_diagnostic_metric_error": 1.8189894035458565e-12,
-    "upstream_forecast_and_mc_generation_reproduced": false,
-    "reproduction_scope": "Retained forecasts, scenarios, MC paths and feasible plans to report results",
-    "status": "PASS"
-  },
-  "notebook": {
-    "executed_code_cells": 8,
-    "errors": 0
-  },
-  "independent_sensitivity_replays": {
-    "cases": 14,
-    "max_flow_metric_error": 6.0720272585967905e-05,
-    "max_objective_error": 5.076184902463865e-05,
-    "max_feasibility_violation": 2.279682192352084e-06,
-    "interpretation": "Small solver tolerances; below 1e-4, not bitwise identity."
-  },
-  "holdout_replays": {
-    "records": 10
-  },
-  "upstream_raw_data_to_MC_paths": "NOT reproduced: upstream generation script and all eight cutoff files are missing. Forecast formula from retained recovered historical data is independently verified.",
-  "new_solves": "Not rerun in this clean-environment replay audit; archived Gurobi plan feasibility and native objectives are verified. Time-limited new solutions may differ.",
-  "public_repository": {
-    "root_accessible": true,
-    "M6_reproduce_m6_py": "HTTP 404 at audit",
-    "M6_REPRODUCIBILITY_txt": "HTTP 404 at audit",
-    "M6_value_optimization_py": "HTTP 404 at audit",
-    "status": "PENDING: final M6 package not uploaded, in accordance with user instruction."
-  }
+  "audit_date": "2026-12-06",
+  "status": "PASS",
+  "upstream_raw_data_generation_verified": true,
+  "source_dataset_revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+  "record": "audit/complete_project_reproduction.json",
+  "raw_recovery_csvs_byte_identical": 11,
+  "cutoff_origins": 8,
+  "point_forecasts": 609,
+  "planning_scenario_rows": 1827,
+  "mc_paths": 2000,
+  "scoring_paths": 1990,
+  "final_diagnostic_records_verified": 70,
+  "value_optimization_records_verified": 96,
+  "new_optimization_solves_performed": false,
+  "historical_clean_environment_audit": "The older clean_environment_replay.log describes the earlier saved-plan-only audit; the current complete-chain proof supersedes its upstream availability limitation."
 }

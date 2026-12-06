@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "upstream_forecast_and_mc_generation_reproduced": true,
+  "new_optimization_solves_performed": false,
+  "scope": "Pinned public raw data to recovered inputs, forecasts, MC paths, saved-plan scoring and all M6 diagnostics",
+  "upstream": {
+    "status": "PASS",
+    "recovery_csvs_byte_identical": 11,
+    "forecast_rows": 609,
+    "planning_scenario_rows": 1827,
+    "mc_paths": 2000,
+    "mc_dimensions": 609,
+    "cutoff_origins": 8,
+    "all_forecasts_use_cutoff_files": true,
+    "archived_mc_csv_exact_after_four_decimal_serialization": true,
+    "downstream_saved_plan_scoring_verified": true,
+    "new_optimization_solves_performed": false,
+    "checks": [
+      {
+        "file": "demand_cutoff_june11.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_june18.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "recovered_demand.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_april30.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_june4.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_may14.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_may21.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_may28.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "demand_cutoff_may7.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "eval_recovered_demand_609.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "eval_recovered_demand_plus25_609.csv",
+        "check": "byte-identical recovery",
+        "pass": true
+      },
+      {
+        "file": "recovered_demand.csv",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "file": "eval_recovered_demand_609.csv",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "file": "eval_recovered_demand_plus25_609.csv",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "file": "point_forecast_609.csv",
+        "max_numeric_error": 3.552713678800501e-15,
+        "pass": true
+      },
+      {
+        "file": "scenarios_1827.csv",
+        "max_numeric_error": 5.329070518200751e-15,
+        "pass": true
+      },
+      {
+        "file": "mc_scenarios_1827.csv",
+        "max_numeric_error": 7.105427357601002e-15,
+        "pass": true
+      },
+      {
+        "metric": "loss",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "metric": "fill_rate",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "metric": "expired",
+        "max_numeric_error": 0.0,
+        "pass": true
+      },
+      {
+        "metric": "unmet",
+        "max_numeric_error": 0.0,
+        "pass": true
+      }
+    ]
+  },
+  "downstream": {
+    "immutable_files_verified": 72,
+    "forecast_rows": 609,
+    "planning_scenario_rows": 1827,
+    "mc_paths": 2000,
+    "scoring_paths": 1990,
+    "receiving_mass_balance_test": "PASS",
+    "input_schema_checks": "PASS",
+    "fixed_solves_feasibility_and_objective": "PASS",
+    "value_optimization_cases_verified": 6,
+    "archived_mc_reproduced": true,
+    "final_diagnostic_records_verified": 70,
+    "value_optimization_records_verified": 96,
+    "maximum_diagnostic_metric_error": 1.8189894035458565e-12,
+    "upstream_generation_executed_by_this_command": false,
+    "reproduction_scope": "Retained forecasts, scenarios, MC paths and feasible plans to report results",
+    "status": "PASS"
+  }
+}
